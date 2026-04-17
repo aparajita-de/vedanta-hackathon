@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard · Vedanta Vault</title>
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        .bg-dashboard {
+            background: linear-gradient(135deg, #0a0a0f 0%, #13111c 100%);
+        }
+    </style>
+</head>
+<body class="bg-dashboard text-white">
+    
+    <!-- Background Grid -->
+    <div class="fixed inset-0 bg-grid-overlay -z-10"></div>
+    
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 glass-card-heavy border-b border-white/10 px-6 py-4">
+        <div class="max-w-[1600px] mx-auto flex items-center justify-between">
+            
+            <!-- Left - Logo -->
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-landmark text-white"></i>
+                    </div>
+                    <div class="hidden md:block">
+                        <span class="font-serif text-lg font-bold">Vedanta</span>
+                        <span class="text-xs text-gray-400 block">CEMK Vault</span>
+                    </div>
+                </a>
+                
+                <!-- Breadcrumb -->
+                <div class="hidden lg:flex items-center gap-2 text-sm text-gray-400 ml-4">
+                    <i class="fas fa-chevron-right text-xs"></i>
+                    <span>Living Archive</span>
+                    <i class="fas fa-chevron-right text-xs"></i>
+                    <span class="text-white">2026 Timeline</span>
+                </div>
+            </div>
+            
+            <!-- Center - Search -->
+            <div class="flex-1 max-w-xl mx-6">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                    <input 
+                        type="text" 
+                        placeholder="Search memories, voices, events... (AI Indexed)" 
+                        class="input-modern w-full pl-12 pr-4"
+                        id="searchInput"
+                    >
+                    <div class="absolute right-4 top-1/2 -translate-y-1/2">
+                        <span class="text-xs text-purple-400 bg-purple-500/10 px-2 py-1 rounded-full border border-purple-500/30">
+                            <i class="fas fa-microchip mr-1"></i>AI
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right - User -->
+            <div class="flex items-center gap-4">
+                <!-- Rank Badge -->
+                <div class="hidden md:block">
+                    <span class="badge-gamma px-3 py-1.5 text-xs font-medium">
+                        <i class="fas fa-crown mr-1"></i>Gamma · 2nd Year
+                    </span>
+                </div>
+                
+                <!-- Notifications -->
+                <button class="relative p-2 hover:bg-white/5 rounded-lg transition-colors">
+                    <i class="fas fa-bell text-gray-400"></i>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-pink-500 rounded-full"></span>
+                </button>
+                
+                <!-- User Avatar -->
+                <div class="flex items-center gap-3 cursor-pointer group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center font-bold">
+                        AD
+                    </div>
+                    <div class="hidden lg:block text-left">
+                        <p class="text-sm font-medium">Aparajita De</p>
+                        <p class="text-xs text-gray-400">Team Leader</p>
+                    </div>
+                    <i class="fas fa-chevron-down text-xs text-gray-400 group-hover:text-white transition-colors"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Dashboard Layout -->
+    <div class="max-w-[1600px] mx-auto px-6 py-6">
+        <div class="grid lg:grid-cols-[280px_1fr_320px] gap-6">
+            
+            <!-- Left Sidebar -->
+            <aside class="space-y-6">
+                
+                <!-- Timeline Navigation -->
+                <div class="glass-card p-6 rounded-2xl">
+                    <h3 class="text-sm font-semibold text-gray-300 mb-4 flex items-center gap-2">
+                        <i class="fas fa-timeline text-purple-400"></i>
+                        Timeline
+                    </h3>
+                    <div class="space-y-1">
+                        <div class="year-item flex items-center justify-between p-3 bg-gradient-to-r from-purple-500/20 to-transparent rounded-lg border border-purple-500/30">
+                            <span class="font-medium">2026</span>
+                            <span class="text-xs bg-purple-500/30 px-2 py-0.5 rounded-full">Now</span>
+                        </div>
+                        <div class="year-item flex items-center justify-between p-3 hover:bg-white/5 rounded-lg transition-colors cursor-pointer">
+                            <span class="text-gray-400">2025</span>
+                            <span class="text-xs text-gray-500">24 stories</span>
+                        </div>
+                        <div class="year-item flex items-center justify-between p-3 hover:bg-white/5 rounded-lg transition-colors cursor-pointer">
+                            <span class="text-gray-400">2024</span>
+                            <span class="text-xs text-gray-500">18 stories</span>
+                        </div>
+                        <div class="year-item flex items-center justify-between p-3 hover:bg-white/5 rounded-lg transition-colors cursor-pointer">
+                            <span class="text-gray-400">2023</span>
+                            <span class="text-xs text-gray-500">12 stories</span>
+                        </div>
+                        <div class="year-item flex items-center justify-between p-3 hover:bg-white/5 rounded-lg transition-colors cursor-pointer">
+                            <span class="text-gray-400">Legacy</span>
+                            <span class="text-xs text-gray-500">45 stories</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contributors -->
+                <div class="glass-card p-6 rounded-2xl">
+                    <h3 class="text-sm font-semibold text-gray-300 mb-4 flex items-center gap-2">
+                        <i class="fas fa-users text-purple-400"></i>
+                        Active Contributors
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-pink-500/20 rounded-full flex items-center justify-center">
+                                <span class="text-pink-400 text-xs font-bold">PS</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">Pritam Singh</p>
+                                <p class="text-xs text-gray-500">Alpha · 12 contributions</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-emerald-500/20 rounded-full flex items-center justify-center">
+                                <span class="text-emerald-400 text-xs font-bold">DG</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">Debanshu Guchhait</p>
+                                <p class="text-xs text-gray-500">Gamma · 8 contributions</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-amber-500/20 rounded-full flex items-center justify-center">
+                                <span class="text-amber-400 text-xs font-bold">AS</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">Anwesha Santra</p>
+                                <p class="text-xs text-gray-500">Beta · 15 contributions</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-red-500/20 rounded-full flex items-center justify-center">
+                                <span class="text-red-400 text-xs font-bold">DS</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">Dr. Sen</p>
+                                <p class="text-xs text-gray-500">Veteran · Mentor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="glass-card p-6 rounded-2xl">
+                    <button class="btn-gradient w-full mb-3">
+                        <i class="fas fa-plus mr-2"></i>Add Memory
+                    </button>
+                    <button class="btn-outline-modern w-full">
+                        <i class="fas fa-upload mr-2"></i>Upload Media
+                    </button>
+                </div>
+            </aside>
+            
+            <!-- Main Feed -->
+            <main class="space-y-6">
+                
+                <!-- Feed Header -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-serif font-bold">Multimedia Diary</h2>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded-full border border-purple-500/30">
+                                <i class="fas fa-robot mr-1"></i>AI Curated Feed
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button class="glass-card px-4 py-2 rounded-lg text-sm font-medium bg-white/5">
+                            <i class="fas fa-filter mr-1"></i>Filter
+                        </button>
+                        <button class="glass-card px-4 py-2 rounded-lg text-sm font-medium">
+                            <i class="fas fa-sort-amount-down mr-1"></i>Latest
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Feed Tabs -->
+                <div class="flex gap-4 border-b border-white/10 pb-2">
+                    <button class="text-sm font-medium text-purple-400 border-b-2 border-purple-400 pb-2">For You</button>
+                    <button class="text-sm text-gray-400 hover:text-white transition-colors pb-2">Soundscapes</button>
+                    <button class="text-sm text-gray-400 hover:text-white transition-colors pb-2">Video Sign-offs</button>
+                    <button class="text-sm text-gray-400 hover:text-white transition-colors pb-2">Transcripts</button>
+                </div>
+                
+                <!-- Memory Cards -->
+                <div class="space-y-4">
+                    
+                    <!-- Card 1: Video Sign-off -->
+                    <div class="memory-card group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-pink-400"><i class="fas fa-video"></i></span>
+                                <span class="text-sm font-medium">Video Sign-off</span>
+                            </div>
+                            <span class="badge-delta text-xs px-3 py-1">Delta · 4th Year</span>
+                        </div>
+                        
+                        <!-- Video Placeholder -->
+                        <div class="media-placeholder h-48 rounded-xl flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                            <button class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-200">
+                                <i class="fas fa-play text-white text-xl ml-1"></i>
+                            </button>
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <p class="font-medium">"What CEMK meant to us..."</p>
+                                <p class="text-xs text-gray-300">Shreya Das & Sopan S. Bhkuta</p>
+                            </div>
+                            <span class="absolute bottom-4 right-4 text-xs text-gray-300 bg-black/30 px-2 py-1 rounded">4:32</span>
+                        </div>
+                        
+                        <div class="mt-3 flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="far fa-clock mr-1"></i>2 hours ago</span>
+                            <span><i class="far fa-eye mr-1"></i>234 views</span>
+                        </div>
+                        
+                        <!-- AI Transcript Preview -->
+                        <div class="mt-3 p-3 bg-white/5 rounded-lg border border-white/10">
+                            <i class="fas fa-closed-captioning text-purple-400 mr-2 text-xs"></i>
+                            <span class="text-xs text-gray-400">AI Transcript: "The library steps were where we..."</span>
+                        </div>
+                        
+                        <!-- Tags -->
+                        <div class="flex gap-2 mt-3">
+                            <span class="ai-tag">#Farewell2026</span>
+                            <span class="ai-tag">#Memories</span>
+                            <span class="ai-tag">#Friendship</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2: Campus Soundscape -->
+                    <div class="memory-card group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-emerald-400"><i class="fas fa-headphones"></i></span>
+                                <span class="text-sm font-medium">Campus Soundscape</span>
+                            </div>
+                            <span class="badge-gamma text-xs px-3 py-1">Gamma · 2nd Year</span>
+                        </div>
+                        
+                        <!-- Waveform Player -->
+                        <div class="p-4 bg-white/5 rounded-xl">
+                            <p class="text-sm mb-3">Morning Canteen Ambience</p>
+                            
+                            <!-- Waveform -->
+                            <div class="waveform mb-4">
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                                <div class="waveform-bar"></div>
+                            </div>
+                            
+                            <!-- Audio Controls -->
+                            <div class="flex items-center gap-4">
+                                <button class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-full flex items-center justify-center hover:scale-105 transition-transform">
+                                    <i class="fas fa-play text-white ml-0.5"></i>
+                                </button>
+                                <div class="flex-1">
+                                    <div class="h-1.5 bg-white/20 rounded-full overflow-hidden">
+                                        <div class="h-full w-2/5 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full"></div>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-gray-400">1:24 / 3:56</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <p class="text-sm text-gray-300">"The clatter of cups and the hum of last-minute exam prep..."</p>
+                        </div>
+                        
+                        <div class="mt-3 flex items-center justify-between text-xs text-gray-400">
+                            <span>Aparajita De</span>
+                            <span>Yesterday · 124 plays</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3: AI Tagged Photo Archive -->
+                    <div class="memory-card group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-amber-400"><i class="fas fa-camera"></i></span>
+                                <span class="text-sm font-medium">AI Tagged · Event</span>
+                            </div>
+                            <span class="badge-beta text-xs px-3 py-1">Beta · 3rd Year</span>
+                        </div>
+                        
+                        <!-- Photo Grid -->
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="aspect-square bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-image text-2xl text-purple-400/50"></i>
+                            </div>
+                            <div class="aspect-square bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-image text-2xl text-emerald-400/50"></i>
+                            </div>
+                            <div class="aspect-square bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-lg flex items-center justify-center relative">
+                                <i class="fas fa-image text-2xl text-amber-400/50"></i>
+                                <div class="absolute inset-0 bg-black/40 rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xs font-medium">+12</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2 mt-3 flex-wrap">
+                            <span class="ai-tag">#TechFest2025</span>
+                            <span class="ai-tag">#IgniteTeam</span>
+                            <span class="ai-tag">#Workshop</span>
+                            <span class="ai-tag">#Coding</span>
+                        </div>
+                        
+                        <div class="mt-3 flex items-center justify-between text-xs text-gray-400">
+                            <span>Project Vault · Collaborative Edit</span>
+                            <span>3 days ago</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Right Sidebar -->
+            <aside class="space-y-6">
+                
+                <!-- AI Insights -->
+                <div class="glass-card p-6 rounded-2xl bg-gradient-to-br from-purple-500/10 to-transparent">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-robot text-purple-400"></i>
+                        <h3 class="text-sm font-semibold">Vedanta AI Insight</h3>
+                    </div>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        "Gamma rank members are most active this week. 3 new video sign-offs detected. 
+                        <span class="text-purple-400">Suggested: Archive the 2026 Farewell.</span>"
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-white/10">
+                        <p class="text-xs text-gray-500">
+                            <i class="fas fa-chart-line mr-1"></i>
+                            Engagement up 34% this month
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Project Vault -->
+                <div class="glass-card p-6 rounded-2xl">
+                    <h3 class="text-sm font-semibold text-gray-300 mb-4 flex items-center gap-2">
+                        <i class="fab fa-github text-gray-400"></i>
+                        Project Vault
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="p-3 bg-white/5 rounded-lg border border-white/10">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fab fa-github text-sm"></i>
+                                <span class="text-sm font-medium">vedanta-archive/core</span>
+                            </div>
+                            <p class="text-xs text-gray-400">12 commits · main branch</p>
+                            <p class="text-xs text-emerald-400 mt-1">↑ Updated 2 hours ago</p>
+                        </div>
+                        
+                        <div class="p-3 bg-white/5 rounded-lg border border-white/10">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-journal-whills text-purple-400"></i>
+                                <span class="text-sm font-medium">Build Journal #4</span>
+                            </div>
+                            <p class="text-xs text-gray-400">Voice note attached · 4:32</p>
+                            <button class="mt-2 text-xs text-purple-400 hover:text-purple-300 transition-colors">
+                                <i class="fas fa-play mr-1"></i>Play Voice Note
+                            </button>
+                        </div>
+                        
+                        <div class="p-3 bg-white/5 rounded-lg border border-white/10">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-users text-emerald-400"></i>
+                                <span class="text-sm font-medium">Collaborators</span>
+                            </div>
+                            <div class="flex -space-x-2 mt-2">
+                                <div class="w-7 h-7 bg-pink-500 rounded-full border-2 border-[#0a0a0f] flex items-center justify-center text-xs font-bold">AD</div>
+                                <div class="w-7 h-7 bg-emerald-500 rounded-full border-2 border-[#0a0a0f] flex items-center justify-center text-xs font-bold">PS</div>
+                                <div class="w-7 h-7 bg-amber-500 rounded-full border-2 border-[#0a0a0f] flex items-center justify-center text-xs font-bold">DG</div>
+                                <div class="w-7 h-7 bg-violet-500 rounded-full border-2 border-[#0a0a0f] flex items-center justify-center text-xs font-bold">+3</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Upcoming Events -->
+                <div class="glass-card p-6 rounded-2xl">
+                    <h3 class="text-sm font-semibold text-gray-300 mb-4">Upcoming</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 text-center">
+                                <span class="text-lg font-bold gradient-text">15</span>
+                                <span class="block text-xs text-gray-500">APR</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">Farewell 2026</p>
+                                <p class="text-xs text-gray-400">Delta Sign-off Session</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 text-center">
+                                <span class="text-lg font-bold gradient-text">20</span>
+                                <span class="block text-xs text-gray-500">APR</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">Alumni Meet</p>
+                                <p class="text-xs text-gray-400">Veteran Mentorship Day</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
